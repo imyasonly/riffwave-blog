@@ -33,7 +33,7 @@ const formatDate = (date: Date) =>
       <li><a href="/" class="tag-pill">全部</a></li>
       {allTags.map((item) => (
         <li>
-          <a href={`/tags/${encodeURIComponent(item)}`} class="tag-pill" aria-current={item === tag ? 'page' : undefined}>
+          <a href={`/tags/${encodeURIComponent(item)}/`} class="tag-pill" aria-current={item === tag ? 'page' : undefined}>
             #{item}
           </a>
         </li>
@@ -44,7 +44,7 @@ const formatDate = (date: Date) =>
   <ul class="post-list" role="list">
     {posts.map((post) => (
       <li>
-        <a href={`/posts/${post.id}`} class="post-card">
+        <a href={`/posts/${post.id}/`} class="post-card">
           <div class="post-meta">
             <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
             {post.data.series && <span class="series-badge">{post.data.series}</span>}

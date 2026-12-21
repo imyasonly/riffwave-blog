@@ -32,7 +32,7 @@ const formatDate = (date: Date) =>
           <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
           {post.data.series && <span class="series-badge">{post.data.series}</span>}
           {post.data.tags.map((tag) => (
-            <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>
+            <a href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
           ))}
         </div>
         <h1>{post.data.title}</h1>
@@ -45,10 +45,10 @@ const formatDate = (date: Date) =>
 
       <nav class="post-nav" aria-label="相邻文章导航">
         <div>
-          {prevPost && <a href={`/posts/${prevPost.id}`}>← 上一篇：{prevPost.data.title}</a>}
+          {prevPost && <a href={`/posts/${prevPost.id}/`}>← 上一篇：{prevPost.data.title}</a>}
         </div>
         <div>
-          {nextPost && <a href={`/posts/${nextPost.id}`}>下一篇：{nextPost.data.title} →</a>}
+          {nextPost && <a href={`/posts/${nextPost.id}/`}>下一篇：{nextPost.data.title} →</a>}
         </div>
       </nav>
     </article>

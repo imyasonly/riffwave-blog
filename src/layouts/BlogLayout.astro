@@ -52,7 +52,7 @@ const { title, description, activePath = '/' } = Astro.props;
         <nav class="primary-nav" aria-label="主导航">
           <ul>
             <li><a href="/" aria-current={activePath === '/' ? 'page' : undefined}>文章</a></li>
-            <li><a href="/about" aria-current={activePath === '/about' ? 'page' : undefined}>关于</a></li>
+            <li><a href="/about/" aria-current={activePath === '/about/' ? 'page' : undefined}>关于</a></li>
             <li><a href="/rss.xml">RSS</a></li>
             <li><a href="https://riffwave.top">RiffWave 官网</a></li>
           </ul>
