@@ -8,7 +8,7 @@ tags: ["Rust", "Tauri", "RiffWave", "架构设计"]
 
 ## 一、从“一天写出代码”到“卡死在上线前最后一公里”
 
-用 Claude Code、Codex CLI 或 WorkBuddy 写代码已经非常顺滑了，但真正把一个项目**改稳、测通、发到自己的 VPS 上跑起来**，每天却依然要在五六个软件之间反复横跳：
+用 Claude Code、Codex CLI 或 WorkBuddy 写代码已经非常顺滑了，但真正把一个项目**改稳、测通、发到自己的服务器上跑起来**，每天却依然要在五六个软件之间反复横跳：
 
 1. 为了切换自定义供应商和模型路由，折腾本地代理和环境变量；
 2. 想看 AI 到底改了哪几行、怕改炸回滚，得打开沉重的 IDE 和黑框终端；
@@ -24,7 +24,7 @@ tags: ["Rust", "Tauri", "RiffWave", "架构设计"]
 
 但同时，它必须对 AI 时代的半技术创作者（Vibe Coder）足够友好：
 
-- **默认层（Vibe 视图）**：屏蔽令人焦虑的底层术语。AI 改代码前自动创建安全快照，改坏一键回滚；部署 VPS 只需点一次配方按钮；线上日志或 API 返回 500 时，一键打包上下文交给 AI 定位修复。
+- **默认层（Vibe 视图）**：屏蔽令人焦虑的底层术语。AI 改代码前自动创建安全快照，改坏一键回滚；部署到服务器只需点一次配方按钮；线上日志或 API 返回 500 时，一键打包上下文交给 AI 定位修复。
 - **专业层（Pro 视图）**：随时展开完整的 Commit Graph、Hunk 级精准暂存、3-Way Merge 冲突解决器、多供应商故障转移与完整终端/SFTP 控制权。
 
 ## 三、架构选型：为什么是 Tauri v2 + 六大独立 Rust Crate？
@@ -47,7 +47,7 @@ crates/
 
 接下来我会按里程碑在这里持续更新硬核实战笔记：
 
-1. **Stage 0（当前）**：上线 `riffwave.top` 官网与 `blog.riffwave.top` 技术中心，搭起 6C6G VPS 镜像基座与 Monorepo 骨架。
+1. **Stage 0（当前）**：上线 `riffwave.top` 官网与 `blog.riffwave.top` 技术中心，完成服务器部署与独立仓库骨架。
 2. **Stage 1（v0.1）**：打透 `core-harness` + `core-git` + `core-code`，发布第一个可用桌面版本。
 3. **Stage 2（v0.2）**：合入纯 Rust `core-ops`（SSH/SFTP 一键发布 + 实时监控日志）与 `core-bridge` 报错自动回传闭环。
 4. **Stage 3（v0.3）**：补齐 `core-http` 轻量专业 API 调试面板，实现开发、测试、发布、运维一体化。
