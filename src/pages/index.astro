@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../layouts/BlogLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort();
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+---
+
+<BlogLayout
+  title="RiffWave 个人技术中心 · blog.riffwave.top"
+  description="记录用 Rust + Tauri v2 从零构建 RiffWave 桌面开发工作台的架构思考、Git/SSH 底层工程实战与独立开发心得。"
+  activePath="/"
+>
+  <section class="intro-banner">
+    <h1>RiffWave 个人技术中心</h1>
+    <p>
+      公开记录从零打造 <strong>RiffWave</strong> 的全过程：Rust 底层引擎、Rebased 级 Git 实现、AI Harness 协议路由、纯 Rust SSH/SFTP 发布与个人开发者工程实战。
+    </p>
+  </section>
+
+  {allTags.length > 0 && (
+    <nav aria-label="文章标签筛选">
+      <ul class="tag-bar">
+        <li><a href="/" class="tag-pill" aria-current="page">全部 ({posts.length})</a></li>
+        {allTags.map((tag) => (
+          <li>
+            <a href={`/tags/${encodeURIComponent(tag)}`} class="tag-pill">#{tag}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  <ul class="post-list" role="list">
+    {posts.map((post) => (
+      <li>
+        <a href={`/posts/${post.id}`} class="post-card">
+          <div class="post-meta">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            {post.data.series && <span class="series-badge">{post.data.series}</span>}
+            {post.data.tags.map((t) => <span>#{t}</span>)}
+          </div>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BlogLayout>

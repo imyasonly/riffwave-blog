@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  return posts.map((post, idx) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: posts[idx + 1] ?? null,
+      nextPost: posts[idx - 1] ?? null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+---
+
+<BlogLayout title={`${post.data.title} | blog.riffwave.top`} description={post.data.description} activePath="/">
+  <div class="article-grid">
+    <article>
+      <header class="article-head">
+        <div class="post-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          {post.data.series && <span class="series-badge">{post.data.series}</span>}
+          {post.data.tags.map((tag) => (
+            <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>
+          ))}
+        </div>
+        <h1>{post.data.title}</h1>
+        <p class="summary">{post.data.description}</p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <nav class="post-nav" aria-label="相邻文章导航">
+        <div>
+          {prevPost && <a href={`/posts/${prevPost.id}`}>← 上一篇：{prevPost.data.title}</a>}
+        </div>
+        <div>
+          {nextPost && <a href={`/posts/${nextPost.id}`}>下一篇：{nextPost.data.title} →</a>}
+        </div>
+      </nav>
+    </article>
+
+    {tocItems.length > 0 && (
+      <aside class="toc" aria-label="文章目录">
+        <h2>目录</h2>
+        <ul>
+          {tocItems.map((item) => (
+            <li class={`depth-${item.depth}`}>
+              <a href={`#${item.slug}`}>{item.text}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </div>
+</BlogLayout>

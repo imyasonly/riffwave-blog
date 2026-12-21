@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  const tags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      allTags: tags,
+      posts: posts.filter((p) => p.data.tags.includes(tag)),
+    },
+  }));
+}
+
+const { tag, allTags, posts } = Astro.props;
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+---
+
+<BlogLayout title={`#${tag} | blog.riffwave.top`} description={`标签 #${tag} 下的全部技术文章`} activePath="/">
+  <section class="intro-banner">
+    <h1>标签：#{tag}</h1>
+    <p>共收录 {posts.length} 篇与 #{tag} 相关的工程笔记与架构连载。</p>
+  </section>
+
+  <nav aria-label="文章标签筛选">
+    <ul class="tag-bar">
+      <li><a href="/" class="tag-pill">全部</a></li>
+      {allTags.map((item) => (
+        <li>
+          <a href={`/tags/${encodeURIComponent(item)}`} class="tag-pill" aria-current={item === tag ? 'page' : undefined}>
+            #{item}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <ul class="post-list" role="list">
+    {posts.map((post) => (
+      <li>
+        <a href={`/posts/${post.id}`} class="post-card">
+          <div class="post-meta">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            {post.data.series && <span class="series-badge">{post.data.series}</span>}
+          </div>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BlogLayout>
