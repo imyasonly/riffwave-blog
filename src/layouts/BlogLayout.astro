@@ -24,7 +24,9 @@ const { title, description, activePath = '/' } = Astro.props;
         }
       } catch {}
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/riffwave-icon.png" />
+    <link rel="shortcut icon" type="image/png" href="/riffwave-icon.png" />
+    <link rel="apple-touch-icon" href="/riffwave-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="RiffWave Tech Blog RSS" href="/rss.xml" />
     <meta name="description" content={description} />
     <title>{title}</title>
@@ -34,17 +36,7 @@ const { title, description, activePath = '/' } = Astro.props;
       <a href="#main-content" class="skip-link visually-hidden">跳转到正文内容</a>
       <div class="container header-inner">
         <a href="/" class="brand">
-          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="#0B111B" />
-            <path d="M12 38C18 22 24 22 30 34C36 46 42 46 52 24" stroke="url(#blog-logo)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="52" cy="24" r="4.5" fill="#38BDF8" />
-            <defs>
-              <linearGradient id="blog-logo" x1="12" y1="38" x2="52" y2="24" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#F97316" />
-                <stop offset="1" stop-color="#38BDF8" />
-              </linearGradient>
-            </defs>
-          </svg>
+          <img src="/riffwave-icon.png" width="26" height="26" alt="" style="border-radius: 6px; display: block; flex-shrink: 0;" aria-hidden="true" />
           <span>RiffWave</span>
           <span class="brand-sub">/ blog</span>
         </a>
